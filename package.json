@@ -1,0 +1,35 @@
+{
+  "name": "continuum-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "node dist/evals/run-gauntlet.js",
+    "check": "npm run lint && npm test && npm run build && npm run eval"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "8.7.1",
+    "@google/genai": "2.16.0",
+    "express": "5.2.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@types/express": "5.0.6",
+    "@types/node": "24.10.1",
+    "eslint": "9.39.2",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.49.0",
+    "vitest": "4.0.15"
+  }
+}

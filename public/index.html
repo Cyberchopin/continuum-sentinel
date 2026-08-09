@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Continuum Sentinel — evidence-first governance for enterprise agent fleets." />
+  <title>Continuum Sentinel — Fleet Governance</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="Continuum Sentinel home"><span class="brand-mark">C</span><span>CONTINUUM<br><strong>SENTINEL</strong></span></a>
+      <nav aria-label="Primary navigation">
+        <button class="nav active" data-view="command"><span>◫</span> Command</button>
+        <button class="nav" data-view="incidents"><span>◇</span> Incidents</button>
+        <button class="nav" data-view="registry"><span>⌘</span> Registry</button>
+        <button class="nav" data-view="evidence"><span>⊙</span> Evidence</button>
+      </nav>
+      <div class="rail-foot"><span class="pulse"></span> CONTROL PLANE ONLINE<br><small>policy 0.1 · zero-trust</small></div>
+    </aside>
+
+    <main>
+      <header>
+        <div><p class="eyebrow">FORTIFIED ENTERPRISE FLEET</p><h1>Govern every agent.<br><em>Trust every action.</em></h1></div>
+        <div class="header-actions"><span class="chip" id="model-chip">DETERMINISTIC FALLBACK</span><button id="run-demo">RUN LIVE INCIDENT</button></div>
+      </header>
+
+      <section class="view" id="view-command">
+        <div class="metrics">
+          <article class="metric hero-metric"><span>FLEET POSTURE</span><strong id="posture">100</strong><small>/ 100</small><div class="meter"><i id="posture-bar"></i></div></article>
+          <article class="metric"><span>OPEN INCIDENTS</span><strong id="open-incidents">0</strong><small>human decisions pending</small></article>
+          <article class="metric"><span>EVENTS PROCESSED</span><strong id="events-count">0</strong><small>cross-session receipts</small></article>
+          <article class="metric"><span>QUARANTINED</span><strong id="quarantined">0</strong><small>agent identities contained</small></article>
+        </div>
+
+        <div class="grid">
+          <section class="panel incidents-panel">
+            <div class="panel-head"><div><p class="eyebrow">AUTONOMOUS TRIAGE</p><h2>Active incidents</h2></div><span class="live"><i></i> LIVE</span></div>
+            <div id="incident-list" class="incident-list empty"><p>No active incident.</p><small>Run the evidence sequence to watch Sentinel correlate risk across sessions.</small></div>
+          </section>
+          <section class="panel stream-panel">
+            <div class="panel-head"><div><p class="eyebrow">PUB/SUB INGESTION</p><h2>Evidence stream</h2></div></div>
+            <div id="event-stream" class="event-stream"><div class="empty-line">Waiting for signed action receipts…</div></div>
+          </section>
+        </div>
+
+        <section class="principle"><span>01</span><div><p class="eyebrow">CORE PRINCIPLE</p><h2>Memory is evidence, <em>not authority.</em></h2></div><p>Gemini explains risk. Deterministic policy gates decide admissibility. A human owns irreversible enforcement.</p></section>
+      </section>
+
+      <section class="view hidden" id="view-incidents"><div class="page-title"><p class="eyebrow">CASE MANAGEMENT</p><h2>Incident ledger</h2></div><div id="incident-ledger" class="cards"></div></section>
+      <section class="view hidden" id="view-registry"><div class="page-title"><p class="eyebrow">DISCOVERY & LIFECYCLE</p><h2>Approved agent registry</h2></div><div id="agent-registry" class="cards"></div></section>
+      <section class="view hidden" id="view-evidence"><div class="page-title"><p class="eyebrow">AUDITABILITY</p><h2>Why the fleet trusts Sentinel</h2></div><div class="evidence-grid"><article><b>01</b><h3>Sealed inputs</h3><p>Raw memory and PII never enter the Gemini prompt.</p></article><article><b>02</b><h3>Deterministic gate</h3><p>Policy findings cannot be overruled by model output.</p></article><article><b>03</b><h3>Human authority</h3><p>Quarantine requires an attributable approval receipt.</p></article><article><b>04</b><h3>End-to-end trace</h3><p>Every event, finding and decision shares one audit chain.</p></article></div></section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

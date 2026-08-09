@@ -1,0 +1,33 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: continuum-sentinel
+  annotations:
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+        run.googleapis.com/cpu-throttling: "true"
+    spec:
+      containerConcurrency: 20
+      timeoutSeconds: 60
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/sentinel/app:TAG
+          ports:
+            - containerPort: 8080
+          env:
+            - name: STORE_DRIVER
+              value: firestore
+            - name: GEMINI_MODEL
+              value: gemini-3.5-flash
+            - name: FIRESTORE_DATABASE_ID
+              value: continuum-sentinel
+            - name: TRUST_CLOUD_RUN_IDENTITY
+              value: "true"
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
